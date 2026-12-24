@@ -1,0 +1,27 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "gitignore",
+      "camelcase": "Gitignore",
+      "scope": "source.gitignore",
+      "path": ".",
+      "file-types": ["gitignore", ".gitignore"],
+      "highlights": "queries/highlights.scm",
+      "injection-regex": "^gitignore$"
+    }
+  ],
+  "metadata": {
+    "version": "0.2.0",
+    "license": "MIT",
+    "description": "Gitignore grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "shunsambongi"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/grammar-grove/tree-sitter-gitignore"
+    }
+  }
+}

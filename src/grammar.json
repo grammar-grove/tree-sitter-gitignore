@@ -1,52 +1,58 @@
 {
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/grammar.schema.json",
   "name": "gitignore",
   "rules": {
     "document": {
-      "type": "REPEAT",
-      "content": {
-        "type": "SYMBOL",
-        "name": "_line"
-      }
-    },
-    "_line": {
       "type": "SEQ",
       "members": [
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "comment"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "pattern"
-                }
-              ]
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "_content"
+                  },
+                  {
+                    "type": "BLANK"
+                  }
+                ]
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_newline"
+              }
+            ]
+          }
         },
         {
           "type": "CHOICE",
           "members": [
             {
               "type": "SYMBOL",
-              "name": "_trailing_spaces"
+              "name": "_content"
             },
             {
               "type": "BLANK"
             }
           ]
+        }
+      ]
+    },
+    "_content": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "comment"
         },
         {
           "type": "SYMBOL",
-          "name": "_newline"
+          "name": "pattern"
         }
       ]
     },
@@ -189,8 +195,15 @@
           "value": "\\"
         },
         {
-          "type": "PATTERN",
-          "value": "[^\\n/]"
+          "type": "IMMEDIATE_TOKEN",
+          "content": {
+            "type": "PREC",
+            "value": 1,
+            "content": {
+              "type": "PATTERN",
+              "value": "[^\\n/]"
+            }
+          }
         }
       ]
     },
@@ -379,8 +392,15 @@
           "value": "\\"
         },
         {
-          "type": "PATTERN",
-          "value": "[^\\n/]"
+          "type": "IMMEDIATE_TOKEN",
+          "content": {
+            "type": "PREC",
+            "value": 1,
+            "content": {
+              "type": "PATTERN",
+              "value": "[^\\n/]"
+            }
+          }
         }
       ]
     },
@@ -658,13 +678,9 @@
         }
       ]
     },
-    "_trailing_spaces": {
-      "type": "PATTERN",
-      "value": " +"
-    },
     "_newline": {
       "type": "PATTERN",
-      "value": "\\r?\\n"
+      "value": " *\\r?\\n"
     }
   },
   "extras": [],
@@ -672,6 +688,6 @@
   "precedences": [],
   "externals": [],
   "inline": [],
-  "supertypes": []
+  "supertypes": [],
+  "reserved": {}
 }
-

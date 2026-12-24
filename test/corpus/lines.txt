@@ -1,0 +1,72 @@
+=====================================
+hash after spaces is not a comment
+=====================================
+
+a  #b
+  #c
+
+---
+
+(document
+  (pattern
+    (pattern_char)
+    (pattern_char)
+    (pattern_char)
+    (pattern_char)
+    (pattern_char))
+  (pattern
+    (pattern_char)
+    (pattern_char)
+    (pattern_char)
+    (pattern_char)))
+
+=====================================
+consecutive spaces inside a pattern
+=====================================
+
+a  b
+
+---
+
+(document
+  (pattern
+    (pattern_char)
+    (pattern_char)
+    (pattern_char)
+    (pattern_char)))
+
+=====================================
+trailing spaces
+=====================================
+
+a  
+b\ 
+c\   
+   
+
+---
+
+(document
+  (pattern
+    (pattern_char))
+  (pattern
+    (pattern_char)
+    (pattern_char_escaped))
+  (pattern
+    (pattern_char)
+    (pattern_char_escaped)))
+
+=====================================
+last line without a newline
+=====================================
+
+# one
+two
+---
+
+(document
+  (comment)
+  (pattern
+    (pattern_char)
+    (pattern_char)
+    (pattern_char)))

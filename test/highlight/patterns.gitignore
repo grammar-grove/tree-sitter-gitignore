@@ -1,0 +1,15 @@
+# build output
+# <- comment
+!keep/*.o
+# <- operator
+#^ string.special.path
+#    ^ punctuation.delimiter
+#     ^ character.special
+#       ^ string.special.path
+log[0-9]?  # not-a-comment
+#  ^ punctuation.bracket
+#   ^ constant
+#    ^ operator
+#      ^ punctuation.bracket
+#       ^ character.special
+#           ^ string.special.path
