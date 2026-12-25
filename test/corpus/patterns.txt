@@ -408,3 +408,20 @@ dash before the closing bracket
     (bracket_expr
       (bracket_char)
       (bracket_char))))
+
+================
+a lone separator
+================
+/
+/*.o
+
+---
+
+(document
+  (pattern
+    relative_flag: (directory_separator))
+  (pattern
+    relative_flag: (directory_separator)
+    (wildcard_chars)
+    (pattern_char)
+    (pattern_char)))

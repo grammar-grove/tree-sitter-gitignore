@@ -36,10 +36,16 @@ module.exports = grammar({
     pattern: ($) =>
       seq(
         optional(alias("!", $.negation)),
-        optional(field("relative_flag", $._directory_separator)),
-        $._pattern,
-        repeat(seq(field("relative_flag", $._directory_separator), $._pattern)),
-        optional(field("directory_flag", $._directory_separator)),
+        choice(
+          seq(
+            optional(field("relative_flag", $._directory_separator)),
+            $._pattern,
+            repeat(seq(field("relative_flag", $._directory_separator), $._pattern)),
+            optional(field("directory_flag", $._directory_separator)),
+          ),
+          // A lone separator matches nothing, but files carry it.
+          field("relative_flag", $._directory_separator),
+        ),
       ),
 
     _directory_separator: ($) => choice($.directory_separator, $.directory_separator_escaped),
