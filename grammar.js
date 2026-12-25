@@ -21,6 +21,8 @@ const NAMED_CHARACTER_CLASSES = [
 module.exports = grammar({
   name: "gitignore",
   extras: ($) => [],
+  // Both need to see past the next character.
+  externals: ($) => [$._space, $._trailing_dash],
   rules: {
     // The last line may lack a newline.
     document: ($) => seq(repeat(seq(optional($._content), $._newline)), optional($._content)),
@@ -44,7 +46,10 @@ module.exports = grammar({
     directory_separator: ($) => "/",
     directory_separator_escaped: ($) => "\\/",
 
-    _pattern: ($) => repeat1(choice($.pattern_char, $.pattern_char_escaped, $._wildcard, $.bracket_expr)),
+    _pattern: ($) =>
+      repeat1(
+        choice($.pattern_char, alias($._space, $.pattern_char), $.pattern_char_escaped, $._wildcard, $.bracket_expr),
+      ),
 
     pattern_char: ($) => /[^\n/*?]/,
 
@@ -63,6 +68,8 @@ module.exports = grammar({
         "[",
         optional(alias(choice("!", "^"), $.bracket_negation)),
         choice(seq($._bracket_pattern_closing_bracket, repeat($._bracket_pattern)), repeat1($._bracket_pattern)),
+        // A `-` before the closing bracket stands for itself.
+        optional(alias($._trailing_dash, $.bracket_char)),
         "]",
       ),
 

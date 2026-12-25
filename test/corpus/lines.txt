@@ -70,3 +70,23 @@ two
     (pattern_char)
     (pattern_char)
     (pattern_char)))
+
+=================================
+spaces inside and after a pattern
+=================================
+a   b   
+  c
+
+---
+
+(document
+  (pattern
+    (pattern_char)
+    (pattern_char)
+    (pattern_char)
+    (pattern_char)
+    (pattern_char))
+  (pattern
+    (pattern_char)
+    (pattern_char)
+    (pattern_char)))

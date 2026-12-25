@@ -378,3 +378,33 @@ bracket expression: negated
     (bracket_expr
       (bracket_negation)
       (bracket_char_class))))
+
+===============================
+dash before the closing bracket
+===============================
+[a-]
+[!-]
+[a-c-]
+[]-]
+
+---
+
+(document
+  (pattern
+    (bracket_expr
+      (bracket_char)
+      (bracket_char)))
+  (pattern
+    (bracket_expr
+      (bracket_negation)
+      (bracket_char)))
+  (pattern
+    (bracket_expr
+      (bracket_range
+        (bracket_char)
+        (bracket_char))
+      (bracket_char)))
+  (pattern
+    (bracket_expr
+      (bracket_char)
+      (bracket_char))))

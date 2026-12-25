@@ -16,6 +16,11 @@ This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg
 pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
 `metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
 
+## Limitations
+
+Lines that can never match anything in git are reported as errors: an unterminated bracket expression (`a[b`), an
+unknown character class, a trailing backslash, a lone `!` or `/`, and an empty path segment (`a//b`).
+
 ## Develop
 
 Install [mise](https://mise.jdx.dev) and a C compiler, then:
