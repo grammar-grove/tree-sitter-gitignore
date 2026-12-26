@@ -19,7 +19,8 @@ pins it by commit. Versions are GitHub tags and releases; it is not published to
 ## Limitations
 
 Lines that can never match anything in git are reported as errors: an unterminated bracket expression (`a[b`), an
-unknown character class, a trailing backslash, a lone `!`, and an empty path segment (`a//b`).
+unknown character class, a trailing backslash (except on a last line with no newline), a lone `!`, and an empty path
+segment (`a//b`).
 
 ## Develop
 
